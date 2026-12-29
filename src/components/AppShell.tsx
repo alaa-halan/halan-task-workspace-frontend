@@ -33,7 +33,7 @@ export function AppShell(props: AppShellProps) {
   return <div className={`app-shell ${isArabic ? 'rtl' : 'ltr'}`} dir={isArabic ? 'rtl' : 'ltr'}>
     {mobileOpen && <button className="mobile-scrim" aria-label="Close menu" onClick={() => setMobileOpen(false)} />}
     <aside className={`sidebar ${mobileOpen ? 'sidebar-open' : ''}`}>
-      <div className="sidebar-brand"><img src="./assets/halan-wordmark-white.png" alt="Halan" className="brand-logo" /><span className="brand-label">WORKSPACE</span><button className="sidebar-close" aria-label="Close menu" onClick={() => setMobileOpen(false)}><X size={18} /></button></div>
+      <div className="sidebar-brand"><img src="./assets/halan-wordmark.svg" alt="Halan" className="brand-logo" /><span className="brand-label">WORKSPACE</span><button className="sidebar-close" aria-label="Close menu" onClick={() => setMobileOpen(false)}><X size={18} /></button></div>
       <div className="nav-section-label">{t(locale, 'workspace')}</div>
       <nav className="side-nav" aria-label="Main navigation">{visibleNav.map((item) => { const Icon = item.icon; return <button key={item.id} className={`nav-item ${activeView === item.id ? 'active' : ''}`} onClick={() => { setActiveView(item.id); setMobileOpen(false); }}><Icon size={18} strokeWidth={1.8} /><span>{t(locale, item.label)}</span>{activeView === item.id && <span className="nav-active-indicator" />}</button>; })}</nav>
       <div className="sidebar-bottom"><div className="workspace-status"><span className="status-dot" /><div><small>{locale === 'ar' ? 'حالة النظام' : 'WORKSPACE STATUS'}</small><strong>{locale === 'ar' ? 'بيئة تجريبية' : 'Demo environment'}</strong></div></div>
